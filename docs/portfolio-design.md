@@ -6,7 +6,8 @@ The portfolio is a local React/Vite redesign. Existing agent server files and pe
 
 - `#/`: illustrated girl and cat, with the head as the sole homepage entrance into the mind. The cat is named 崽崽 / Jessica.
 - `#/mind`: six illustrated regions, each with a deep link.
-- `#/me`, `#/cat`, `#/life`: personal photo albums, with notes on the back.
+- `#/me`, `#/cat`: personal photo albums, with notes on the back.
+- `#/life`: hobbies, with a hand-drawn world map marking the 16 countries confirmed by Angela. Wheel/pinch zoom from 1x to 5x, drag to pan, and reset to the whole world.
 - `#/ideas`: local editable notes, grouped by AI, product, or anything.
 - `#/work`: existing experience, education, papers, and evidence-based skills.
 - `#/wonder`: a playable constellation sketch, with SVG export.
@@ -41,4 +42,6 @@ For shared/public content, supply final photos and ideas and store curated asset
 
 ## Validation
 
-Run the existing TypeScript and Vite build checks. Browser review should cover the entrance, region navigation, return camera, keyboard focus, reduced motion, and narrow screens. Do not publish while the visual direction is still being reviewed.
+Run the existing TypeScript and Vite build checks. Browser review should cover the entrance, region navigation, return camera, keyboard focus, reduced motion, and narrow screens. Deployment uses the existing GitHub Pages workflow; Angela authorized publication.
+
+The homepage girl follows the pointer, waves hello, and pets Jessica. Reduced motion disables automatic gesture animation. A white ringed Earth cursor is used across the desktop website.
