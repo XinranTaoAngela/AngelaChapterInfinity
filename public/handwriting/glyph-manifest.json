@@ -1,0 +1,520 @@
+{
+  "characters": " !\"#&'()+,-./0123456789:;<>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^abcdefghijklmnopqrstuvwxyz{}~ ·×÷‑–—‘’“”…−世你好宇宙崽心旅游然猫界行陶",
+  "glyphs": [
+    {
+      "character": "a",
+      "contours": 1,
+      "advance": 556
+    },
+    {
+      "character": "b",
+      "contours": 1,
+      "advance": 772
+    },
+    {
+      "character": "c",
+      "contours": 1,
+      "advance": 566
+    },
+    {
+      "character": "d",
+      "contours": 1,
+      "advance": 493
+    },
+    {
+      "character": "e",
+      "contours": 1,
+      "advance": 517
+    },
+    {
+      "character": "f",
+      "contours": 2,
+      "advance": 443
+    },
+    {
+      "character": "g",
+      "contours": 1,
+      "advance": 519
+    },
+    {
+      "character": "h",
+      "contours": 1,
+      "advance": 668
+    },
+    {
+      "character": "i",
+      "contours": 2,
+      "advance": 337
+    },
+    {
+      "character": "j",
+      "contours": 2,
+      "advance": 580
+    },
+    {
+      "character": "k",
+      "contours": 2,
+      "advance": 583
+    },
+    {
+      "character": "l",
+      "contours": 1,
+      "advance": 356
+    },
+    {
+      "character": "m",
+      "contours": 1,
+      "advance": 753
+    },
+    {
+      "character": "n",
+      "contours": 1,
+      "advance": 605
+    },
+    {
+      "character": "o",
+      "contours": 1,
+      "advance": 605
+    },
+    {
+      "character": "p",
+      "contours": 1,
+      "advance": 467
+    },
+    {
+      "character": "q",
+      "contours": 1,
+      "advance": 519
+    },
+    {
+      "character": "r",
+      "contours": 1,
+      "advance": 637
+    },
+    {
+      "character": "s",
+      "contours": 2,
+      "advance": 550
+    },
+    {
+      "character": "t",
+      "contours": 2,
+      "advance": 920
+    },
+    {
+      "character": "u",
+      "contours": 1,
+      "advance": 605
+    },
+    {
+      "character": "v",
+      "contours": 1,
+      "advance": 552
+    },
+    {
+      "character": "w",
+      "contours": 1,
+      "advance": 782
+    },
+    {
+      "character": "x",
+      "contours": 2,
+      "advance": 594
+    },
+    {
+      "character": "y",
+      "contours": 2,
+      "advance": 477
+    },
+    {
+      "character": "z",
+      "contours": 1,
+      "advance": 489
+    },
+    {
+      "character": "A",
+      "contours": 3,
+      "advance": 469
+    },
+    {
+      "character": "B",
+      "contours": 1,
+      "advance": 592
+    },
+    {
+      "character": "C",
+      "contours": 1,
+      "advance": 666
+    },
+    {
+      "character": "D",
+      "contours": 2,
+      "advance": 741
+    },
+    {
+      "character": "E",
+      "contours": 3,
+      "advance": 649
+    },
+    {
+      "character": "F",
+      "contours": 3,
+      "advance": 579
+    },
+    {
+      "character": "G",
+      "contours": 2,
+      "advance": 682
+    },
+    {
+      "character": "H",
+      "contours": 3,
+      "advance": 607
+    },
+    {
+      "character": "I",
+      "contours": 3,
+      "advance": 678
+    },
+    {
+      "character": "J",
+      "contours": 2,
+      "advance": 606
+    },
+    {
+      "character": "K",
+      "contours": 2,
+      "advance": 604
+    },
+    {
+      "character": "L",
+      "contours": 1,
+      "advance": 796
+    },
+    {
+      "character": "M",
+      "contours": 1,
+      "advance": 751
+    },
+    {
+      "character": "N",
+      "contours": 1,
+      "advance": 616
+    },
+    {
+      "character": "O",
+      "contours": 1,
+      "advance": 707
+    },
+    {
+      "character": "P",
+      "contours": 2,
+      "advance": 457
+    },
+    {
+      "character": "Q",
+      "contours": 2,
+      "advance": 681
+    },
+    {
+      "character": "R",
+      "contours": 1,
+      "advance": 639
+    },
+    {
+      "character": "S",
+      "contours": 1,
+      "advance": 686
+    },
+    {
+      "character": "T",
+      "contours": 2,
+      "advance": 602
+    },
+    {
+      "character": "U",
+      "contours": 2,
+      "advance": 744
+    },
+    {
+      "character": "V",
+      "contours": 1,
+      "advance": 650
+    },
+    {
+      "character": "W",
+      "contours": 1,
+      "advance": 804
+    },
+    {
+      "character": "X",
+      "contours": 2,
+      "advance": 672
+    },
+    {
+      "character": "Y",
+      "contours": 2,
+      "advance": 525
+    },
+    {
+      "character": "Z",
+      "contours": 1,
+      "advance": 686
+    },
+    {
+      "character": "陶",
+      "contours": 6,
+      "advance": 812
+    },
+    {
+      "character": "心",
+      "contours": 2,
+      "advance": 547
+    },
+    {
+      "character": "然",
+      "contours": 11,
+      "advance": 778
+    },
+    {
+      "character": "你",
+      "contours": 4,
+      "advance": 812
+    },
+    {
+      "character": "好",
+      "contours": 5,
+      "advance": 756
+    },
+    {
+      "character": "崽",
+      "contours": 9,
+      "advance": 635
+    },
+    {
+      "character": "猫",
+      "contours": 10,
+      "advance": 840
+    },
+    {
+      "character": "世",
+      "contours": 5,
+      "advance": 576
+    },
+    {
+      "character": "界",
+      "contours": 8,
+      "advance": 660
+    },
+    {
+      "character": "宇",
+      "contours": 6,
+      "advance": 531
+    },
+    {
+      "character": "宙",
+      "contours": 8,
+      "advance": 604
+    },
+    {
+      "character": "旅",
+      "contours": 8,
+      "advance": 837
+    },
+    {
+      "character": "行",
+      "contours": 4,
+      "advance": 625
+    },
+    {
+      "character": "游",
+      "contours": 10,
+      "advance": 950
+    },
+    {
+      "character": "0",
+      "contours": 1,
+      "advance": 821
+    },
+    {
+      "character": "1",
+      "contours": 1,
+      "advance": 288
+    },
+    {
+      "character": "2",
+      "contours": 1,
+      "advance": 699
+    },
+    {
+      "character": "3",
+      "contours": 1,
+      "advance": 551
+    },
+    {
+      "character": "4",
+      "contours": 2,
+      "advance": 750
+    },
+    {
+      "character": "5",
+      "contours": 2,
+      "advance": 657
+    },
+    {
+      "character": "6",
+      "contours": 1,
+      "advance": 578
+    },
+    {
+      "character": "7",
+      "contours": 1,
+      "advance": 680
+    },
+    {
+      "character": "8",
+      "contours": 1,
+      "advance": 590
+    },
+    {
+      "character": "9",
+      "contours": 1,
+      "advance": 528
+    },
+    {
+      "character": ",",
+      "contours": 1,
+      "advance": 316
+    },
+    {
+      "character": ".",
+      "contours": 1,
+      "advance": 217
+    },
+    {
+      "character": ";",
+      "contours": 2,
+      "advance": 313
+    },
+    {
+      "character": "!",
+      "contours": 3,
+      "advance": 314
+    },
+    {
+      "character": "?",
+      "contours": 3,
+      "advance": 417
+    },
+    {
+      "character": "'",
+      "contours": 1,
+      "advance": 222
+    },
+    {
+      "character": "-",
+      "contours": 1,
+      "advance": 371
+    },
+    {
+      "character": ":",
+      "contours": 3,
+      "advance": 339
+    },
+    {
+      "character": "/",
+      "contours": 1,
+      "advance": 364
+    },
+    {
+      "character": "@",
+      "contours": 2,
+      "advance": 782
+    },
+    {
+      "character": "&",
+      "contours": 1,
+      "advance": 754
+    },
+    {
+      "character": "(",
+      "contours": 1,
+      "advance": 523
+    },
+    {
+      "character": ")",
+      "contours": 2,
+      "advance": 661
+    },
+    {
+      "character": "[",
+      "contours": 2,
+      "advance": 704
+    },
+    {
+      "character": "]",
+      "contours": 1,
+      "advance": 832
+    },
+    {
+      "character": "{",
+      "contours": 2,
+      "advance": 471
+    },
+    {
+      "character": "}",
+      "contours": 1,
+      "advance": 339
+    },
+    {
+      "character": "<",
+      "contours": 1,
+      "advance": 471
+    },
+    {
+      "character": ">",
+      "contours": 1,
+      "advance": 514
+    },
+    {
+      "character": "#",
+      "contours": 5,
+      "advance": 647
+    },
+    {
+      "character": "~",
+      "contours": 1,
+      "advance": 292
+    },
+    {
+      "character": "·",
+      "contours": 1,
+      "advance": 211
+    },
+    {
+      "character": "+",
+      "contours": 2,
+      "advance": 486
+    },
+    {
+      "character": "−",
+      "contours": 1,
+      "advance": 403
+    },
+    {
+      "character": "×",
+      "contours": 2,
+      "advance": 450
+    },
+    {
+      "character": "÷",
+      "contours": 3,
+      "advance": 415
+    },
+    {
+      "character": "^",
+      "contours": 1,
+      "advance": 384
+    }
+  ]
+}
