@@ -21,7 +21,7 @@ export interface PublicationEntry {
 
 export const PROFILE = {
   name: 'Angela (Xinran) Tao',
-  headline: 'Technical Product Manager — AI Evaluation & Voice AI',
+  headline: 'AI/Eval/Product',
 }
 
 export const EDUCATION: EducationEntry[] = [
