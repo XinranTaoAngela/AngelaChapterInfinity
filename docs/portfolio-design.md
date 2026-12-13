@@ -45,3 +45,7 @@ For shared/public content, supply final photos and ideas and store curated asset
 Run the existing TypeScript and Vite build checks. Browser review should cover the entrance, region navigation, return camera, keyboard focus, reduced motion, and narrow screens. Deployment uses the existing GitHub Pages workflow; Angela authorized publication.
 
 The homepage girl follows the pointer, waves hello, and pets Jessica. Reduced motion disables automatic gesture animation. A white ringed Earth cursor is used across the desktop website.
+
+## Career-first hierarchy
+
+The mind map leads with a larger central work experience entrance. Ideas have secondary emphasis; personal photos, Jessica, hobbies, and wonder remain smaller illustrated discoveries around it. Career body text, dates, organizations, education, skills, and citations use the system sans-serif stack for legibility. Page headings and navigation retain Angela’s original handwriting. Percent signs now display directly in the readable career font.

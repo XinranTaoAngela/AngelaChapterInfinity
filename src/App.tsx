@@ -19,7 +19,7 @@ function App() {
   const [hobby, setHobby] = useState('travel')
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [transitioning, setTransitioning] = useState(false)
-  const [focusRegion, setFocusRegion] = useState('ideas')
+  const [focusRegion, setFocusRegion] = useState('work')
   const [copied, setCopied] = useState(false)
   const [copyError, setCopyError] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -28,7 +28,7 @@ function App() {
   const menuButton = useRef<HTMLButtonElement>(null)
   const isDetail = place !== 'home' && place !== 'mind'
   const region = regions.find(item => item.id === place)
-  const origin = regions.find(item => item.id === focusRegion) || regions[3]
+  const origin = regions.find(item => item.id === focusRegion) || regions[0]
 
   useEffect(() => {
     const onHash = () => {
@@ -99,11 +99,11 @@ function App() {
       </section>
 
       <section className="mind-scene scene" aria-label="Inside Angela’s mind" aria-hidden={place !== 'mind'} inert={place !== 'mind'} style={{ '--origin-x': `${origin.x}%`, '--origin-y': `${origin.y}%` } as CSSProperties}>
-        <div className="map-heading"><span className="eyebrow">welcome to my 宇宙</span><h1 ref={place === 'mind' ? heading : undefined} tabIndex={-1}>a map of my mind.</h1><p>Pick a thought. See where it takes you.</p></div>
+        <div className="map-heading"><span className="eyebrow">welcome to my 宇宙</span><h1 ref={place === 'mind' ? heading : undefined} tabIndex={-1}>a map of my mind.</h1><p>What I build. And little bits of me.</p></div>
         <div className="brain-map">
           <svg className="brain-lines" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true"><path className="brain-outline" d="M491 66C413 13 324 32 286 73C210 39 134 89 134 145C57 160 34 237 75 290C13 354 76 445 131 444C118 532 218 563 267 537C295 619 404 634 477 601C541 645 629 605 653 565C740 607 836 558 836 493C928 487 966 408 922 350C980 269 927 191 867 182C883 100 795 47 731 69C658 2 549 26 491 66Z"/><path d="M491 66Q460 143 501 182T488 318T500 445T477 601M134 145Q212 131 225 186M75 290Q140 270 176 311T264 331M131 444Q204 464 224 420M267 537Q304 482 360 501M731 69Q705 151 642 157M867 182Q785 174 777 235M922 350Q828 320 799 375M836 493Q744 456 700 494"/><path className="thought-path" d="M250 170Q360 189 490 300T790 370M180 380Q305 339 490 300M490 300Q563 217 690 157M490 300Q437 413 480 518"/></svg>
           {regions.map(item => <button key={item.id} className={`map-region region-${item.id}`} style={{ '--x': `${item.x}%`, '--y': `${item.y}%` } as CSSProperties} onClick={() => go(item.id)}><Sketch kind={item.icon}/><span className="region-title">{item.id === 'cat' ? '崽崽 / Jessica' : item.title}</span><span className="region-note">{item.note}</span></button>)}
-          <span className="map-scribble">not to scale.<br/>especially the cat.</span>
+          <span className="map-scribble">a few little joys<br/>along the way.</span>
         </div>
         <button className="map-back quiet-button" onClick={() => go('home')}>back to the girl</button>
       </section>
@@ -130,7 +130,7 @@ function App() {
 function WorkRoom() {
   const [tab, setTab] = useState('experience')
   return <div className="work-room"><p className="career-headline">{PROFILE.headline}</p><div className="text-tabs" aria-label="Professional background">{['experience', 'education', 'papers', 'skills'].map(item => <button key={item} aria-pressed={tab === item} onClick={() => setTab(item)}>{item}</button>)}</div>
-    {tab === 'experience' && <div className="timeline">{EXPERIENCE.map((entry, i) => <details key={entry.org + entry.role} open={i === 0}><summary><span className="timeline-date">{entry.period}</span><span><strong>{entry.org}</strong><span className="timeline-role">{entry.role}</span></span><span className="expand-mark">+</span></summary><ul>{entry.bullets.map(bullet => <li key={bullet}>{bullet.replace(/%/g, " percent")}</li>)}</ul></details>)}</div>}
+    {tab === 'experience' && <div className="timeline">{EXPERIENCE.map((entry, i) => <details key={entry.org + entry.role} open={i === 0}><summary><span className="timeline-date">{entry.period}</span><span><strong>{entry.org}</strong><span className="timeline-role">{entry.role}</span></span><span className="expand-mark">+</span></summary><ul>{entry.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul></details>)}</div>}
     {tab === 'education' && <div className="education-list">{EDUCATION.map(entry => <article key={entry.school}><span className="small-note">{entry.period}</span><h2>{entry.school}</h2><p>{entry.degree}</p>{entry.details.map(detail => <p className="muted" key={detail}>{detail}</p>)}</article>)}</div>}
     {tab === 'papers' && <div className="paper-list">{PUBLICATIONS.map(paper => <article key={paper.citation}><Sketch kind="idea"/><p>{paper.citation}</p>{paper.link && <a href={paper.link} target="_blank" rel="noreferrer">read the paper</a>}</article>)}</div>}
     {tab === 'skills' && <div className="skill-notes">{SKILLS.map(group => <article key={group.title}><h2>{group.title}</h2><p>{group.items.join(', ')}.</p></article>)}</div>}
