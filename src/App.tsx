@@ -7,6 +7,10 @@ import { MemoryAlbum } from './components/MemoryAlbum'
 import { CONTACT, EDUCATION, EXPERIENCE, PROFILE, PUBLICATIONS, SKILLS } from './data/resume'
 import { hobbies, regions, validPlaces } from './data/universe'
 import type { Place } from './data/universe'
+import { ANALYTICS_ENDPOINT } from './data/analytics'
+import { createPageTracker } from './utils/analytics'
+
+const trackPage = createPageTracker(ANALYTICS_ENDPOINT)
 
 function readPlace(): Place {
   const hash = window.location.hash.replace('#/', '').replace('#', '')
@@ -14,6 +18,7 @@ function readPlace(): Place {
 }
 
 function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
   const [place, setPlace] = useState<Place>(readPlace)
   const [menuOpen, setMenuOpen] = useState(false)
   const [hobby, setHobby] = useState('travel')
@@ -29,6 +34,36 @@ function App() {
   const isDetail = place !== 'home' && place !== 'mind'
   const region = regions.find(item => item.id === place)
   const origin = regions.find(item => item.id === focusRegion) || regions[0]
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#ffffff' : '#0b0b0b')
+    try { localStorage.setItem('angela-theme', theme) } catch { /* The toggle still works without browser storage. */ }
+  }, [theme])
+
+  useEffect(() => {
+    function onWheel(event: WheelEvent) {
+      if (Math.abs(event.deltaY) < 22 || event.ctrlKey || menuOpen) return
+      if (event.target instanceof Element && event.target.closest('.detail-scene, .explore-menu, button, a, input, textarea, select')) return
+      if (place === 'home' && event.deltaY > 0) go('mind')
+      else if (place === 'mind' && event.deltaY < 0) go('home')
+      else if (place === 'mind' && event.deltaY > 0) go('work')
+    }
+    let touchStartY = 0
+    function touchStart(event: TouchEvent) { touchStartY = event.touches[0]?.clientY ?? 0 }
+    function touchEnd(event: TouchEvent) {
+      if (event.target instanceof Element && event.target.closest('.detail-scene, button, a, input, textarea, select')) return
+      const delta = touchStartY - (event.changedTouches[0]?.clientY ?? touchStartY)
+      if (Math.abs(delta) < 45) return
+      if (place === 'home' && delta > 0) go('mind')
+      else if (place === 'mind' && delta < 0) go('home')
+      else if (place === 'mind' && delta > 0) go('work')
+    }
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('touchstart', touchStart, { passive: true })
+    window.addEventListener('touchend', touchEnd, { passive: true })
+    return () => { window.removeEventListener('wheel', onWheel); window.removeEventListener('touchstart', touchStart); window.removeEventListener('touchend', touchEnd) }
+  }, [place, menuOpen])
 
   useEffect(() => {
     const onHash = () => {
@@ -49,6 +84,8 @@ function App() {
     const focusTimer = setTimeout(() => heading.current?.focus({ preventScroll: true }), reducedMotion ? 0 : 1100)
     return () => clearTimeout(focusTimer)
   }, [place, reducedMotion, region?.title])
+
+  useEffect(() => { trackPage(place) }, [place])
 
   function go(next: Place) {
     if (next === place) { setMenuOpen(false); return }
@@ -81,7 +118,7 @@ function App() {
     <header className="site-header">
       <button className="wordmark" onClick={() => go('home')} aria-label="Angela Tao — home"><img src={`${import.meta.env.BASE_URL}handwriting/angela-signature.svg`} alt="Angela"/><Sketch kind="star" /></button>
       <span className="header-note">nice to meet you.</span>
-      <div className="header-actions"><button className="motion-button" onClick={() => setReducedMotion(!reducedMotion)} aria-pressed={reducedMotion}>{reducedMotion ? 'motion off' : 'motion on'}</button>{place !== 'home' && <button ref={menuButton} className={`menu-button ${menuOpen ? 'open' : ''}`} aria-expanded={menuOpen} aria-controls="explore-menu" onClick={() => setMenuOpen(!menuOpen)}>explore <span><i/><i/></span></button>}</div>
+      <div className="header-actions"><button className="theme-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode'}><svg viewBox="0 0 24 24" aria-hidden="true">{theme === 'dark' ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></> : <path d="M19 16A8 8 0 0 1 8 5a8 8 0 1 0 11 11Z"/>}</svg><span>{theme === 'dark' ? 'day' : 'night'}</span></button><button className="motion-button" onClick={() => setReducedMotion(!reducedMotion)} aria-pressed={reducedMotion}>{reducedMotion ? 'motion off' : 'motion on'}</button>{place !== 'home' && <button ref={menuButton} className={`menu-button ${menuOpen ? 'open' : ''}`} aria-expanded={menuOpen} aria-controls="explore-menu" onClick={() => setMenuOpen(!menuOpen)}>explore <span><i/><i/></span></button>}</div>
     </header>
     <nav id="explore-menu" className="explore-menu" hidden={!menuOpen} aria-label="Explore the universe">
       <button onClick={() => go('home')}>the beginning</button><button onClick={() => go('mind')}>inside my mind</button>{regions.map(item => <button key={item.id} onClick={() => go(item.id)}>{item.title}</button>)}<button onClick={() => go('contact')}>say hello</button>
